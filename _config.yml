@@ -1,0 +1,37 @@
+# ---- Edit these four lines and you're done ----
+title: Levi Spellmeyer
+tagline: Driven by curiousity and continuous improvement
+email: levi.spellmeyer.04@gmail.com
+github_username: Levi-Spellmeyer
+# -----------------------------------------------
+
+description: >-
+  Projects, reports, and research write-ups.
+
+baseurl: ""
+url: ""
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
+  - scope:
+      path: ""
+    values:
+      layout: "page"
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
