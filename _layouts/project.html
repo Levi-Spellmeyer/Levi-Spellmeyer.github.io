@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<article class="prose">
+  <p class="back"><a href="{{ '/' | relative_url }}">&larr; All projects</a></p>
+
+  <h1>{{ page.title }}</h1>
+
+  <p class="meta">
+    {% if page.date %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}
+    {% if page.tags %}{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}{% endif %}
+  </p>
+
+  {{ content }}
+
+  {% if page.pdf %}
+  <section class="pdf">
+    <div class="pdf-bar">
+      <span class="pdf-label">{{ page.pdf_title | default: "Full document" }}</span>
+      <a class="button" href="{{ page.pdf | relative_url }}" download>Download PDF</a>
+    </div>
+    <object class="pdf-frame" data="{{ page.pdf | relative_url }}" type="application/pdf">
+      <p class="pdf-fallback">
+        Your browser can't display the PDF inline.
+        <a href="{{ page.pdf | relative_url }}">Open it in a new tab.</a>
+      </p>
+    </object>
+  </section>
+  {% endif %}
+</article>
