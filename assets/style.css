@@ -101,7 +101,7 @@ main {
   transform: translateY(-2px);
 }
 
-.card h2 { font-size: 18px; line-height: 1.35; margin: 0 0 6px; }
+.card h3 { font-size: 18px; line-height: 1.35; margin: 0 0 6px; font-weight: 600; }
 
 .card-meta {
   margin: 0 0 10px;
@@ -135,6 +135,33 @@ main {
 }
 
 .empty { color: var(--muted); }
+
+/* ---------- category sections ---------- */
+
+.section { margin: 48px 0 0; scroll-margin-top: 16px; }
+.section:first-of-type { margin-top: 8px; }
+
+.section-title {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--muted);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+
+.eyebrow a { text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; }
 
 /* ---------- article pages ---------- */
 

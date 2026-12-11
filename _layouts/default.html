@@ -11,7 +11,9 @@
   <header class="site-header">
     <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav>
-      <a href="{{ '/' | relative_url }}">Projects</a>
+      <a href="{{ '/#personal' | relative_url }}">Personal</a>
+      <a href="{{ '/#research' | relative_url }}">Research</a>
+      <a href="{{ '/#academic' | relative_url }}">Academic</a>
       <a href="{{ '/about/' | relative_url }}">About</a>
       {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
     </nav>

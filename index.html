@@ -1,25 +1,43 @@
 ---
 layout: default
+sections:
+  - key: personal
+    name: Personal
+  - key: research
+    name: Research
+  - key: academic
+    name: Academic
 ---
 <section class="intro">
   <h1>{{ site.title }}</h1>
   <p>{{ site.tagline }}</p>
 </section>
 
-<div class="grid">
-  {% assign items = site.projects | sort: "date" | reverse %}
-  {% for p in items %}
-  <a class="card" href="{{ p.url | relative_url }}">
-    <h2>{{ p.title }}</h2>
-    <p class="card-meta">
-      {% if p.date %}{{ p.date | date: "%b %Y" }}{% endif %}
-      {% if p.pdf %}<span class="dot">&middot;</span>PDF{% endif %}
-    </p>
-    {% if p.summary %}<p class="card-summary">{{ p.summary }}</p>{% endif %}
-    {% if p.tags %}<p class="card-tags">{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>{% endif %}
-  </a>
-  {% endfor %}
-</div>
+{% assign keys = page.sections | map: "key" %}
+{% assign shown = 0 %}
+
+{% for s in page.sections %}
+  {% assign items = site.projects | where: "category", s.key | sort: "date" | reverse %}
+  {% assign shown = shown | plus: items.size %}
+  {% if items.size > 0 %}
+  <section class="section" id="{{ s.key }}">
+    <h2 class="section-title">{{ s.name }}</h2>
+    <div class="grid">
+      {% for p in items %}{% include card.html p=p %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}
+
+{% if shown < site.projects.size %}
+<section class="section" id="other">
+  <h2 class="section-title">Other</h2>
+  <div class="grid">
+    {% assign rest = site.projects | sort: "date" | reverse %}
+    {% for p in rest %}{% unless keys contains p.category %}{% include card.html p=p %}{% endunless %}{% endfor %}
+  </div>
+</section>
+{% endif %}
 
 {% if site.projects.size == 0 %}
 <p class="empty">No projects yet. Add a markdown file to <code>_projects/</code> and a box will appear here.</p>
